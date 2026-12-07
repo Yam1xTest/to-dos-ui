@@ -38,6 +38,7 @@ jobs:
       - name: Log in to Docker Hub
         uses: docker/login-action@f4ef78c080cd8ba55a85445d5b36e214a81df20a
         with:
+          registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
@@ -45,7 +46,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@9ec57ed1fcdbf14dcef7dfbe97b2010124a938b7
         with:
-          images: yam1xtest/${{ github.event.repository.name }}
+          images: ghcr.io/yam1xtest/${{ github.event.repository.name }}
           tags: |
             # minimal (short sha)
             type=sha
