@@ -24,14 +24,14 @@ jobs:
   # this is needed to wait for the new docker image to be build and published to the registry
   # so that we can use the image to run ui of the needed commit related version as part of local-env
   # the idea is taken from here https://stackoverflow.com/a/71489231
-  push_to_registry:
-    uses: ./.github/workflows/docker-build-and-push.yml
-    # without this it cannot login to the registry
-    secrets: inherit
+  # push_to_registry:
+  #   uses: ./.github/workflows/docker-build-and-push.yml
+  #   # without this it cannot login to the registry
+  #   secrets: inherit
 
   e2e-test:
     runs-on: ubuntu-22.04
-    needs: [push_to_registry]
+    # needs: [push_to_registry]
     steps:
       - name: Checkout local-env
         uses: actions/checkout@v4
@@ -50,6 +50,8 @@ jobs:
             export KUBECONFIG=$(pwd)/.to-dos-cluster-kubeconfig
 
             helmfile --environment local --namespace local -f deploy/helmfile.yaml apply
+
+            kubectl get pods -A
           push: never
           # this variable is used by local-env helmfile to use current feature branch helm chart values.yaml file
           # this is needed for a case when as part of the feature the chart was changed and is different from master branch
