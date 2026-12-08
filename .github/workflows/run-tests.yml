@@ -50,7 +50,7 @@ jobs:
             export KUBECONFIG=$(pwd)/.to-dos-cluster-kubeconfig
 
             helmfile --environment local --namespace local -f deploy/helmfile.yaml apply
-
+            sleep 60
             kubectl get pods -A
           push: never
           # this variable is used by local-env helmfile to use current feature branch helm chart values.yaml file
