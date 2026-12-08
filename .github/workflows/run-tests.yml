@@ -68,5 +68,5 @@ jobs:
         uses: cypress-io/github-action@v6
         with:
           wait-on: "http://localhost:30080" 
-          browser: chrome
+          browser: electron
           config-file: cypress.config.local-env.ts
