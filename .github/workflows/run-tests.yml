@@ -55,11 +55,12 @@ jobs:
           # this is needed for a case when as part of the feature the chart was changed and is different from master branch
           # this should properly fill the feature branch name in spite of the pipeline trigger source (PR, commit, etc.)
           # https://stackoverflow.com/a/71158878
-          env: |
-            TO_DOS_UI_BRANCH=${{ github.head_ref || github.ref_name }}
       
       - name: Checkout ui
         uses: actions/checkout@v4
+
+      - name: test
+        run: curl http://localhost:30080 || true
 
       - name: Cypress run e2e tests
         uses: cypress-io/github-action@v6
